@@ -9,7 +9,7 @@
 
 #include<stdint.h>
 
-
+//different memory's        base addresses
 #define FLASH_BASE_ADDR          (0x08000000U)
 #define SRAM1_BASE_ADDR          (0x20000000U)
 #define FLASH                    (FLASH_BASE_ADDR)
@@ -26,7 +26,7 @@
 
 
 //different peripherals base addresses on AHB1 bus
-#define GPIOA_BASE_ADDR          (AHB1_BASE_ADDR + 0x0000) //base address of has gpioA peripheral and it's registers
+#define GPIOA_BASE_ADDR          (AHB1_BASE_ADDR + 0x0000) //base address of gpioA peripheral and it's registers
 #define GPIOB_BASE_ADDR          (AHB1_BASE_ADDR + 0x0400) //offset of 4 bytes
 #define GPIOC_BASE_ADDR          (AHB1_BASE_ADDR + 0x0800) //offset of 4 bytes
 #define GPIOD_BASE_ADDR          (AHB1_BASE_ADDR + 0x0C00) //offset of 4 bytes
@@ -120,19 +120,19 @@ typedef struct
 }RCC_RegDef_t;
 
 
-//peripheral registers typecasted by our structure (GPIO_RegDef_t)
+//peripheral registers typecasted by our structure (GPIO_RegDef_t) type
 
-#define GPIOA  ((GPIO_RegDef_t*)GPIOA_BASE_ADDR))
-#define GPIOB  ((GPIO_RegDef_t*)GPIOB_BASE_ADDR))
-#define GPIOC  ((GPIO_RegDef_t*)GPIOC_BASE_ADDR))
-#define GPIOD  ((GPIO_RegDef_t*)GPIOD_BASE_ADDR))
-#define GPIOE  ((GPIO_RegDef_t*)GPIOE_BASE_ADDR))
-#define GPIOH  ((GPIO_RegDef_t*)GPIOH_BASE_ADDR))
+#define GPIOA  ((GPIO_RegDef_t*)GPIOA_BASE_ADDR)
+#define GPIOB  ((GPIO_RegDef_t*)GPIOB_BASE_ADDR)
+#define GPIOC  ((GPIO_RegDef_t*)GPIOC_BASE_ADDR)
+#define GPIOD  ((GPIO_RegDef_t*)GPIOD_BASE_ADDR)
+#define GPIOE  ((GPIO_RegDef_t*)GPIOE_BASE_ADDR)
+#define GPIOH  ((GPIO_RegDef_t*)GPIOH_BASE_ADDR)
 
 
-//peripheral registers typecasted by our structure (RCC_RegDef_t)
+//peripheral registers typecasted by our structure (RCC_RegDef_t) type
 
-#define RCC    ((RCC_RegDef_t*)RCC_BASE_ADDR))
+#define RCC    ((RCC_RegDef_t*)RCC_BASE_ADDR)
 
 
 
@@ -216,7 +216,17 @@ typedef struct
 #define SYSCFG_PCLK_DI   (RCC->RCC_APB2ENR &= ~(1<<14))
 
 
+/******************************GPIO port RESET macros***************************************************/
 
+#define GPIOA_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<0)); (RCC->RCC_APB1RSTR &= ~(1<<0)); }while(0)
+#define GPIOB_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<1)); (RCC->RCC_APB1RSTR &= ~(1<<1)); }while(0)
+#define GPIOC_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<2)); (RCC->RCC_APB1RSTR &= ~(1<<2)); }while(0)
+#define GPIOD_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<3)); (RCC->RCC_APB1RSTR &= ~(1<<3)); }while(0)
+#define GPIOE_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<4)); (RCC->RCC_APB1RSTR &= ~(1<<4)); }while(0)
+#define GPIOH_REG_RESET     do{ (RCC->RCC_APB1RSTR |=(1<<7)); (RCC->RCC_APB1RSTR &= ~(1<<7)); }while(0)
+
+
+#include "stm32f411xx_gpio_drivers.h"
 
 
 #endif /* INC_STM32F411XX_H_ */

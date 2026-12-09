@@ -9,11 +9,11 @@
 
 typedef struct
 {
-	uint8_t GPIO_PINNUMBER;
-	uint8_t GPIO_PINMODE;
-	uint8_t GPIO_PINSPEED;
-	uint8_t GPIO_PINPUPDR;
-	uint8_t GPIO_PINOPTYPE;
+	uint8_t GPIO_PINNUMBER;         /***possible values from @GPIOpinnumbers*/
+	uint8_t GPIO_PINMODE;           /***possible values from @gpioportmode*/
+	uint8_t GPIO_PINSPEED;          /***possible values from @gpio_outtype*/
+	uint8_t GPIO_PINPUPDR;          /***possible values from @gpiooutspeed*/
+	uint8_t GPIO_PINOPTYPE;         /***possible values from @gpiointernalpupd*/
     uint8_t	GPIO_PINALTFUN;
 
 }GPIO_Pinconfig_t;
@@ -21,8 +21,8 @@ typedef struct
 
 typedef struct{
 
-	uint32_t *pGPIOx ;           //this holds base address of gpio port which the pin belongs
-	uint32_t *GPIO_Pinconfig;    //this holds address of each pin different configurations
+	GPIO_RegDef_t *pGPIOx ;           //this holds base address of gpio port which the pin belongs
+	GPIO_Pinconfig_t GPIO_Pinconfig;    //this contains different pin configurations
 
 }GPIO_Handle_t;
 
@@ -54,8 +54,39 @@ void GPIO_IRQHandle(uint8_t pinnumber);
 
 
 
+/*************************enums for different gpio config*********************************/
 
+//for variable pin numbers (@GPIOpinnumbers)
+enum{ GPIO_PIN0,
+	  GPIO_PIN1,
+	  GPIO_PIN2,
+	  GPIO_PIN3,
+	  GPIO_PIN4,
+	  GPIO_PIN5,
+	  GPIO_PIN6,
+	  GPIO_PIN7,
+	  GPIO_PIN8,
+	  GPIO_PIN9,
+	  GPIO_PIN10,
+	  GPIO_PIN11,
+	  GPIO_PIN12,
+	  GPIO_PIN13,
+	  GPIO_PIN14,
+	  GPIO_PIN15
+};
 
+//for gpio port mode (@gpioportmode)
+//in input gpio can also function as interrupt deliverer so we can two more modes during rising and falling edge
+enum { GPIO_MODE_IN, GPIO_MODE_OUT, GPIO_MODE_ALTFN, GPIO_MODE_ANLG, GPIO_MODE_IP_FT, GPIO_MODE_IP_RT, GPIO_MODE_IP_RTFT};
+
+//for gpio output type (@gpio_outtype)
+enum {GPIO_OUTTYPE_PP, GPIO_OUTTYPE_OD};
+
+//for gpio output speed (@gpiooutspeed)
+enum {GPIO_SPEED_L, GPIO_SPEED_M, GPIO_SPEED_F, GPIO_SPEED_H};
+
+//for gpio internal pullup or pulldown (@gpiointernalpupd)
+enum {GPIO_NOPUPDR, GPIO_PU, GPIO_PD};
 
 
 
