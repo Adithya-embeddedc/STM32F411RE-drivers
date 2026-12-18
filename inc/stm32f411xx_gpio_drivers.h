@@ -27,7 +27,7 @@ typedef struct{
 }GPIO_Handle_t;
 
 
-//function prototypes for gpio api
+/****************************************function prototypes for GPIO API****************************/
 
 //for clock enable or disable
 void GPIO_PHclkCtrl( GPIO_RegDef_t *pGPIOx, uint8_t EnorDi);
@@ -49,7 +49,8 @@ void GPIO_Output_Toggle(GPIO_RegDef_t *pGPIOx , uint8_t pinnumber);
 
 
 //to handle IRQS and ISR
-void GPIO_IRQconfig(uint8_t IRQnumber ,uint8_t IRQpriority, uint8_t EnorDI);
+void GPIO_IRQ_ITconfig(uint8_t IRQnumber, uint8_t EnorDI);
+void GPIO_IRQ_Priconfig(uint8_t IRQnumber, uint32_t IRQpriority);
 void GPIO_IRQHandle(uint8_t pinnumber);
 
 
